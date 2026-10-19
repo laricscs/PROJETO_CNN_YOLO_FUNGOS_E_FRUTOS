@@ -1,0 +1,22 @@
+
+# Datasets de treinamento e validação
+datasets/
+
+# Modelos treinados e pesos
+models/*.pt
+models/*.pth
+models/*.onnx
+
+# Ambientes virtuais Python
+.venv/
+venv/
+
+# Cache e arquivos temporários Python
+__pycache__/
+*.py[cod]
+
+# Configurações locais
+.env
+
+# Checkpoints e resultados de treinamento
+runs/
