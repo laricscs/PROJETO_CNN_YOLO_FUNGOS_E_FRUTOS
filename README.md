@@ -173,33 +173,17 @@ A resposta deverá informar a classe prevista e os campos de confiança definido
 
 A resposta deverá informar as classes detectadas, os níveis de confiança e as coordenadas das caixas delimitadoras.
 
-## 10. Limitações previstas
 
-- O desempenho dos modelos dependerá da qualidade, diversidade e distribuição dos datasets utilizados.
-- Imagens capturadas em condições controladas podem não representar adequadamente cenários agrícolas reais, com variações de iluminação, oclusão, fundo e ângulo.
-- Os resultados de classificação não substituem uma avaliação agronômica especializada.
-- O desempenho da detecção de frutos deverá ser avaliado em imagens que representem as condições de uso pretendidas.
-- A comparação entre versões do YOLO deverá considerar as mesmas condições experimentais sempre que possível.
-
-## 11. Melhorias futuras
-
-- Ampliar a diversidade de imagens para aproximar os dados das condições reais de campo.
-- Melhorar o tratamento de erros e a validação das requisições da API.
-- Adicionar testes automatizados para os endpoints.
-- Avaliar otimizações de desempenho e consumo de memória.
-- Implementar monitoramento e documentação de experimentos.
-- Publicar uma versão demonstrativa após validar os requisitos de execução e implantação.
-
-## 12. Planejamento e acompanhamento
+## 10. Planejamento e acompanhamento
 
 O desenvolvimento será organizado com metodologia Kanban no Trello e controle de versão no GitHub.
 
-- **Trello:** [Inserir link público do quadro]
-- **GitHub:** [Inserir link do repositório privado]
+- **Trello:** [Quadro do projeto](https://trello.com/invite/b/6ad657f321bb33cef062d616/ATTI70f440e61bfbb9fdcab7dabd009cc3a152684ED7/projeto-avaliativo-modulo-2)
+- **GitHub:** [Repositório do projeto](https://github.com/laricscs/PROJETO_CNN_YOLO_FUNGOS_E_FRUTOS.git)
 
 O fluxo de desenvolvimento utilizará a branch `develop` para integração das funcionalidades e branches específicas para cada tarefa. A versão final validada será integrada à branch `main`.
 
-## 13. Status do projeto
+## 11. Status do projeto
 
 **Fase atual:** preparação e organização inicial.
 
