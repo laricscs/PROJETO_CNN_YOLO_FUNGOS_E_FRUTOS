@@ -190,6 +190,17 @@ O resultado do YOLO11 o torna o principal candidato para a próxima etapa do pro
 
 **Observação:** os valores representam os resultados do experimento realizado e não garantem o mesmo desempenho em imagens agrícolas de outros cenários. A comparação visual e a análise de erros ainda são necessárias para complementar a avaliação quantitativa.
 
+### 8.3 Matriz de confusão do YOLO11
+
+A matriz de confusão permite analisar os acertos e erros do modelo YOLO11 na detecção e classificação das classes `Apple` e `Tomato`.
+
+![Matriz de confusão do YOLO11](resultados/avaliacao_yolo/yolo11/confusion_matrix.png)
+
+A matriz apresenta 59 acertos de `Apple` e 305 acertos de `Tomato`. Foram observados 12 casos de tomates classificados incorretamente como maçãs, além de 4 casos de `Apple` e 88 casos de `Tomato` não detectados. Também foram registradas 5 detecções falsas de `Apple` e 16 de `Tomato`.
+
+Os resultados indicam que o modelo apresentou mais dificuldades na detecção de tomates, principalmente pelos casos não detectados. Essa análise complementa as métricas gerais e ajuda a identificar oportunidades de melhoria.
+
+
 ## 9. Exemplos de respostas da API
 
 Os exemplos reais serão adicionados após os testes dos endpoints.
