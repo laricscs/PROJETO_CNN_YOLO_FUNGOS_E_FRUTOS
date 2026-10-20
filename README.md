@@ -24,9 +24,11 @@ A solução deverá incluir preparação dos dados, análise exploratória, Data
 
 A segunda funcionalidade consiste em treinar e comparar modelos da família YOLO para localizar frutos em imagens agrícolas.
 
-A detecção utilizará modelos pré-treinados com fine-tuning em um dataset público de detecção de frutos, com imagens anotadas por caixas delimitadoras (*bounding boxes*).
+Foram realizados experimentos com YOLOv8, YOLOv9 e YOLO11, utilizando pesos pré-treinados e fine-tuning em um dataset público de detecção de maçãs e tomates, com imagens anotadas por caixas delimitadoras (*bounding boxes*).
 
-Serão avaliadas as versões YOLOv8, YOLOv9 e YOLOv11, considerando métricas de detecção, como mAP, e a análise de falsos positivos e falsos negativos.
+Os modelos foram avaliados no conjunto de teste, utilizando métricas de precisão (*Precision*), revocação (*Recall*), mAP@50 e mAP@50-95. Os resultados permitem comparar o desempenho dos modelos na localização e identificação dos frutos.
+
+A avaliação inicial foi concluída. A análise visual das predições, a investigação de falsos positivos e falsos negativos e a integração do modelo selecionado à API permanecem como próximas etapas.
 
 ## 3. Tecnologias previstas
 
@@ -53,13 +55,16 @@ Serão avaliadas as versões YOLOv8, YOLOv9 e YOLOv11, considerando métricas de
 
 ### 4.2 Dataset de detecção de frutos
 
-- Fonte: [Roboflow Universe — datasets de detecção de maçãs](https://universe.roboflow.com/search?p=1&q=class%3Aapple)
-- Utilização prevista: treinamento e avaliação dos modelos YOLO.
-- Dataset e versão efetivamente utilizados: a registrar após a confirmação da fonte e do download definitivo.
+- **Fonte:** [Apple and Tomato Detection — Roboflow Universe](https://universe.roboflow.com/workshop-qdwaw/apple-and-tomato-detection1/dataset/1)
+- **Utilização:** treinamento e avaliação dos modelos YOLOv8, YOLOv9 e YOLO11.
+- **Classes:** maçã (*Apple*) e tomate (*Tomato*).
+- **Formato:** anotações para detecção de objetos com caixas delimitadoras, no formato compatível com YOLO.
+- **Divisão dos dados:** treinamento, validação e teste, conforme a configuração do dataset utilizado.
 
-A versão, as classes, o formato das anotações e a divisão entre treinamento, validação e teste serão documentados após a organização do dataset selecionado.
+Os experimentos foram realizados com 40 épocas de treinamento e tamanho de imagem de 640 × 640 pixels. A avaliação comparativa foi executada sobre o conjunto de teste.
 
-**Observação:** os arquivos de imagens e outros dados volumosos serão mantidos fora do versionamento Git convencional. As instruções para obter e organizar os datasets serão documentadas para facilitar a reprodução dos experimentos.
+**Reprodutibilidade:** os arquivos do dataset e os pesos treinados são mantidos localmente e não devem ser incluídos automaticamente no versionamento Git. Para reproduzir os experimentos, será necessário obter a mesma versão do dataset e disponibilizar os respectivos pesos dos modelos.
+
 
 ## 5. Escopo funcional da API
 
@@ -85,20 +90,34 @@ A resposta deverá conter as detecções identificadas, incluindo classes, confi
 
 Os contratos definitivos das respostas serão documentados após a implementação dos endpoints.
 
-## 6. Estrutura inicial do projeto
+## 6. Estrutura do projeto
 
 ```text
 Projeto_de_Classificação_e_Detecção/
-├── app/                 # API e lógica de inferência
-├── datasets/            # Dados locais de treinamento
-├── docs/                # Documentação do projeto
-├── notebooks/           # EDA, experimentos e treinamento
-├── tests/               # Testes automatizados
-├── models/               # Modelos e pesos, conforme organização final
+├── app/                         # API e lógica de inferência
+├── datasets/
+│   └── frutos/                  # Dataset local para avaliação
+├── docs/                        # Documentação do projeto
+├── notebooks/
+│   └── yolo_deteccao/
+│       └── src/
+│           └── avaliacao_yolo.py # Avaliação e comparação dos modelos
+├── tests/                       # Testes automatizados
+├── models/
+│   └── yolo/
+│       ├── v8_apple_and_tomato/
+│       ├── v9_apple_and_tomato/
+│       └── v11_apple_and_tomato/
+├── resultados/
+│   └── avaliacao_yolo/          # Métricas e resultados experimentais
 ├── .gitignore
 ├── README.md
-└── requirements.txt     # Dependências a definir
+└── requirements.txt
 ```
+
+A estrutura representa a organização atual e poderá ser ajustada conforme o desenvolvimento da aplicação.
+
+Os pesos treinados, os datasets e outros arquivos volumosos devem permanecer fora do versionamento Git convencional, salvo se houver uma estratégia específica de armazenamento. Os resultados tabulares e a documentação dos experimentos poderão ser versionados.
 
 A estrutura poderá ser ajustada conforme a implementação. Os pesos treinados e os arquivos dos datasets não serão incluídos automaticamente no repositório Git.
 
@@ -138,28 +157,38 @@ Os comandos para executar os notebooks, treinar a CNN, treinar os modelos YOLO e
 
 ## 8. Avaliação dos modelos
 
-Os resultados serão preenchidos após a realização dos experimentos.
+### 8.1 CNN — classificação de folhas
 
-### CNN — classificação de folhas
+A avaliação da CNN será documentada após o treinamento e a validação do modelo de classificação de folhas.
 
 | Métrica | Resultado |
 |---|---|
-| Acurácia | A preencher |
-| Precisão | A preencher |
-| Recall | A preencher |
-| Loss de treinamento e validação | A preencher |
+| Acurácia | Pendente |
+| Precisão | Pendente |
+| Recall | Pendente |
+| Loss de treinamento e validação | Pendente |
 
-Também serão documentados o balanceamento das classes, a análise de erros e as limitações observadas durante a avaliação.
+Também serão documentados o balanceamento das classes, a matriz de confusão, a análise de erros e as limitações observadas durante a avaliação.
 
-### YOLO — detecção de frutos
+### 8.2 YOLO — detecção de frutos
 
-| Modelo | mAP | Precisão | Recall |
-|---|---|---|---|
-| YOLOv8 | A preencher | A preencher | A preencher |
-| YOLOv9 | A preencher | A preencher | A preencher |
-| YOLOv11 | A preencher | A preencher | A preencher |
+Os modelos YOLOv8, YOLOv9 e YOLO11 foram avaliados no conjunto de teste do dataset Apple and Tomato Detection. Foram utilizadas as métricas de precisão, recall, mAP@50 e mAP@50-95.
 
-As métricas serão obtidas durante a avaliação dos modelos, e não serão estimadas ou preenchidas antecipadamente.
+| Modelo | Precisão | Recall | mAP@50 | mAP@50-95 |
+|---|---:|---:|---:|---:|
+| YOLOv8 | 81,90% | 86,67% | 89,85% | 60,75% |
+| YOLOv9 | 82,27% | 79,81% | 87,37% | 59,33% |
+| YOLO11 | **83,67%** | **87,80%** | **93,37%** | **63,16%** |
+
+#### Análise dos resultados
+
+Na avaliação inicial, o YOLO11 apresentou os melhores resultados nas quatro métricas analisadas. Alcançou precisão de 83,67%, recall de 87,80%, mAP@50 de 93,37% e mAP@50-95 de 63,16%.
+
+O YOLOv8 apresentou recall de 86,67%, enquanto o YOLOv9 obteve 79,81%. Isso indica que, neste experimento, o YOLOv8 identificou uma proporção maior dos objetos anotados do que o YOLOv9.
+
+O resultado do YOLO11 o torna o principal candidato para a próxima etapa do projeto. Entretanto, a escolha definitiva também deverá considerar a inspeção visual das detecções, os falsos positivos e falsos negativos, o tempo de inferência e o tamanho dos pesos.
+
+**Observação:** os valores representam os resultados do experimento realizado e não garantem o mesmo desempenho em imagens agrícolas de outros cenários. A comparação visual e a análise de erros ainda são necessárias para complementar a avaliação quantitativa.
 
 ## 9. Exemplos de respostas da API
 
@@ -185,6 +214,27 @@ O fluxo de desenvolvimento utilizará a branch `develop` para integração das f
 
 ## 11. Status do projeto
 
-**Fase atual:** preparação e organização inicial.
+**Fase atual:** desenvolvimento e experimentação dos modelos de visão computacional.
 
-Os modelos, a API, as métricas, os testes e o deploy serão documentados conforme forem efetivamente implementados e validados.
+### Concluído
+
+- [x] Organização inicial do repositório e do planejamento no Trello.
+- [x] Seleção do dataset público de detecção de maçãs e tomates.
+- [x] Treinamento experimental dos modelos YOLOv8, YOLOv9 e YOLO11.
+- [x] Organização local dos pesos dos modelos treinados.
+- [x] Implementação do script de avaliação comparativa.
+- [x] Avaliação dos três modelos no conjunto de teste.
+- [x] Registro das métricas em tabela e exportação dos resultados para CSV.
+
+### Em andamento ou planejado
+
+- [x] Análise visual das predições dos três modelos.
+- [ ] Investigação de falsos positivos e falsos negativos.
+- [ ] Comparação de tempo de inferência e tamanho dos modelos.
+- [ ] Preparação e treinamento da CNN para classificação de folhas.
+- [ ] Implementação dos endpoints da API com FastAPI.
+- [ ] Testes automatizados e validação da aplicação.
+- [ ] Documentação de exemplos reais de requisições e respostas.
+- [ ] Avaliação da possibilidade de execução conteinerizada com Docker.
+
+O desenvolvimento é acompanhado por meio do Trello e do GitHub. As métricas e conclusões serão atualizadas conforme novos experimentos forem executados e validados.

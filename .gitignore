@@ -1,11 +1,10 @@
-
 # Datasets de treinamento e validação
 datasets/
 
 # Modelos treinados e pesos
-models/*.pt
-models/*.pth
-models/*.onnx
+models/**/*.pt
+models/**/*.pth
+models/**/*.onnx
 
 # Ambientes virtuais Python
 .venv/
@@ -15,8 +14,23 @@ venv/
 __pycache__/
 *.py[cod]
 
-# Configurações locais
+# Configurações locais e segredos
 .env
+.env.*
+!.env.example
 
-# Checkpoints e resultados de treinamento
+# Configurações locais do editor
+.vscode/
+
+# Checkpoints e resultados temporários de treinamento
 runs/
+
+# Arquivos grandes gerados durante avaliações
+resultados/**/weights/
+resultados/**/val_batch*.jpg
+
+# Artefatos auxiliares de treinamento dentro de models/
+models/**/*.png
+models/**/*.jpg
+models/**/*.csv
+models/**/*.yaml
