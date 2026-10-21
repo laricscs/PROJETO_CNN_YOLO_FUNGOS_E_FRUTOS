@@ -34,3 +34,6 @@ models/**/*.png
 models/**/*.jpg
 models/**/*.csv
 models/**/*.yaml
+
+# Ambiente virtual da CNN
+.venv-cnn/
