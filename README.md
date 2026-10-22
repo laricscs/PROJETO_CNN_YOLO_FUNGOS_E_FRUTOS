@@ -425,46 +425,26 @@ Na matriz analisada, foram registrados:
 
 Os resultados indicam dificuldades na detecção de parte dos tomates, especialmente pelos casos não detectados. Essa análise complementa as métricas gerais e ajuda a identificar oportunidades de melhoria.
 
-## 9. Exemplos de respostas da API
+### 9. Testes da API
 
-Os exemplos abaixo ilustram o formato das respostas JSON. Os valores de confiança, as classes e as coordenadas são demonstrativos; as respostas efetivas dependem da imagem enviada e do modelo utilizado.
+A API foi testada por meio do Swagger UI, verificando os endpoints de classificação de folhas e detecção de frutos.
 
-### 9.1 Classificação de folhas
+#### 9.1 Classificação de folhas
 
-```json
-{
-  "arquivo": "folha_tomate.jpg",
-  "classe_prevista": "Tomato_healthy",
-  "confianca": 0.9732
-}
-```
+As imagens abaixo registram os testes do endpoint `POST /classificar-folha`.
 
-A resposta contém o nome do arquivo, a classe prevista e a pontuação de confiança associada à previsão.
+![Teste 1 — Classificação de folhas](resultados/api_classificar-folha_01.png)
 
-### 9.2 Detecção de frutos
+![Teste 2 — Classificação de folhas](resultados/api_classificar-folha_02.png)
 
-```json
-{
-  "arquivo": "frutos.jpg",
-  "modelo": "v11",
-  "quantidade_deteccoes": 1,
-  "deteccoes": [
-    {
-      "classe_id": 1,
-      "classe": "Tomato",
-      "confianca": 0.9145,
-      "coordenadas": {
-        "x1": 120.5,
-        "y1": 80.2,
-        "x2": 280.8,
-        "y2": 240.6
-      }
-    }
-  ]
-}
-```
+#### 9.2 Detecção de frutos
 
-A lista `deteccoes` pode conter zero, uma ou várias detecções, conforme o resultado da inferência.
+As imagens abaixo registram os testes do endpoint `POST /detectar-fruto`, utilizado para detectar maçãs e tomates.
+
+![Teste 1 — Detecção de frutos](resultados/api_detectar_fruto_01.png)
+
+![Teste 2 — Detecção de frutos](resultados/api_detectar_fruto_02.png)
+
 
 ## 10. Planejamento e controle de versão
 
