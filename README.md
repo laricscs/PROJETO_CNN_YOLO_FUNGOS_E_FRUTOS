@@ -4,63 +4,78 @@
 
 ## 1. Sobre o projeto
 
-O AgroVision IA tem como objetivo desenvolver uma API capaz de analisar imagens relacionadas à saúde de plantas e à identificação de frutos, utilizando técnicas de Deep Learning e Visão Computacional.
+O **AgroVision IA** é um projeto de inteligência artificial aplicado à agricultura de precisão. Seu objetivo é desenvolver uma API REST capaz de analisar imagens de folhas e frutos por meio de técnicas de Deep Learning e Visão Computacional.
 
-A proposta é integrar dois modelos de inteligência artificial em um sistema acessível por meio de uma API REST, permitindo o envio de imagens e o retorno de resultados estruturados em JSON.
+A solução integra dois tipos de modelos:
 
-O projeto contempla duas frentes experimentais: classificação de folhas por meio de uma Rede Neural Convolucional (CNN) e detecção de frutos utilizando modelos da família YOLO.
+- **CNN (Rede Neural Convolucional):** classifica imagens de folhas em 15 categorias relacionadas à saúde de plantas e à presença de doenças.
+- **YOLO:** detecta e localiza maçãs e tomates em imagens agrícolas, com possibilidade de selecionar entre os modelos YOLOv8, YOLOv9 e YOLO11.
 
-Os modelos já passaram por experimentos de treinamento e avaliação. A próxima etapa é integrar os modelos selecionados à API e validar o fluxo completo de inferência.
+A API foi desenvolvida com FastAPI, recebe imagens por upload, executa a inferência utilizando os modelos treinados e retorna os resultados em formato JSON.
 
-## 2. Problemas que o sistema pretende resolver
+O projeto contempla análise exploratória dos dados, pré-processamento, treinamento, avaliação quantitativa, visualização de resultados e integração dos modelos a uma aplicação acessível por requisições HTTP.
+
+## 2. Problemas abordados
 
 ### 2.1 Classificação da saúde de folhas com CNN
 
-A primeira funcionalidade consiste em utilizar uma Rede Neural Convolucional (CNN), desenvolvida com TensorFlow/Keras, para classificar imagens de folhas em categorias relacionadas à sua condição fitossanitária.
+A primeira funcionalidade utiliza uma Rede Neural Convolucional desenvolvida com TensorFlow/Keras para classificar imagens de folhas em categorias relacionadas à sua condição fitossanitária.
 
-O experimento utiliza o dataset PlantVillage, com 15 classes de folhas saudáveis e folhas com doenças.
+O experimento utiliza o dataset PlantVillage, com 20.638 imagens distribuídas em 15 classes de folhas saudáveis e folhas com doenças de pimentão, batata e tomate.
 
-O fluxo experimental contempla análise exploratória dos dados, divisão estratificada em conjuntos de treinamento, validação e teste, pré-processamento das imagens, aumento de dados (*Data Augmentation*), treinamento e avaliação por métricas de classificação.
+O processo experimental inclui:
 
-A CNN foi treinada a partir de uma arquitetura construída com camadas convolucionais, camadas de agrupamento (*MaxPooling*), camadas densas e regularização com *Dropout*.
+- Análise exploratória e visualização da distribuição das classes.
+- Divisão estratificada em conjuntos de treinamento, validação e teste.
+- Redimensionamento e normalização das imagens.
+- Aumento de dados (*Data Augmentation*).
+- Construção e treinamento da CNN.
+- Avaliação com métricas de classificação e matriz de confusão.
+- Integração do modelo ao endpoint `POST /classificar-folha`.
+
+A API retorna a classe prevista e a respectiva pontuação de confiança.
 
 ### 2.2 Detecção de frutos com YOLO
 
-A segunda funcionalidade consiste em localizar e identificar frutos em imagens agrícolas utilizando modelos da família YOLO.
+A segunda funcionalidade utiliza modelos da família YOLO para identificar e localizar maçãs e tomates em imagens agrícolas.
 
-Foram realizados experimentos com YOLOv8, YOLOv9 e YOLO11, utilizando pesos pré-treinados e ajuste fino (*fine-tuning*) em um dataset público de detecção de maçãs e tomates, com imagens anotadas por caixas delimitadoras (*bounding boxes*).
+Foram realizados experimentos com YOLOv8, YOLOv9 e YOLO11, utilizando ajuste fino (*fine-tuning*) em um dataset público de detecção de frutos com anotações por caixas delimitadoras (*bounding boxes*).
 
-Os modelos foram avaliados no conjunto de teste utilizando métricas de precisão (*Precision*), revocação (*Recall*), mAP@50 e mAP@50-95.
+Os modelos foram avaliados por meio de precisão (*Precision*), revocação (*Recall*), mAP@50 e mAP@50-95.
 
-O YOLO11 apresentou os melhores resultados gerais entre os três modelos avaliados e é o principal candidato para a integração à API. A inspeção visual das predições e a análise de erros complementam a avaliação quantitativa.
+O YOLO11 apresentou os melhores resultados gerais entre os três modelos avaliados e foi selecionado como principal candidato para utilização na API.
 
-## 3. Tecnologias utilizadas e previstas
+O endpoint `POST /detectar-fruto` permite selecionar a versão do modelo e retorna as classes detectadas, as pontuações de confiança e as coordenadas das caixas delimitadoras.
+
+## 3. Tecnologias utilizadas
 
 | Tecnologia | Finalidade |
 |---|---|
-| Python | Linguagem principal do projeto |
-| TensorFlow/Keras | Construção e treinamento da CNN |
+| Python | Linguagem principal |
+| TensorFlow/Keras | Construção, treinamento e inferência da CNN |
 | Ultralytics YOLO | Treinamento e inferência dos modelos de detecção |
 | FastAPI | Desenvolvimento da API REST |
-| OpenCV | Leitura, processamento e visualização de imagens |
-| NumPy e Pandas | Manipulação e análise dos dados |
+| Uvicorn | Execução do servidor ASGI |
+| Pillow (PIL) | Leitura, conversão e redimensionamento de imagens |
+| NumPy | Manipulação de matrizes e dados numéricos |
+| Pandas | Manipulação e análise de dados |
 | Matplotlib | Visualização de distribuições e métricas |
 | Scikit-learn | Divisão dos dados e avaliação da classificação |
-| Git e GitHub | Controle de versão e gerenciamento do código |
-| Docker | Preparação da aplicação para execução conteinerizada |
-| Postman / Swagger | Testes dos endpoints da API |
+| Jupyter Notebook | Desenvolvimento dos experimentos da CNN |
+| Git e GitHub | Controle de versão e hospedagem do código |
+| Swagger UI | Documentação interativa e testes da API |
 
 ## 4. Datasets
 
 ### 4.1 PlantVillage — classificação de folhas
 
 - **Fonte:** [PlantVillage Dataset — Kaggle](https://www.kaggle.com/datasets/emmarex/plantdisease)
-- **Utilização:** treinamento e avaliação da CNN de classificação de folhas.
+- **Utilização:** treinamento e avaliação da CNN.
 - **Classes:** 15 categorias relacionadas à saúde de folhas de pimentão, batata e tomate.
-- **Total de imagens:** 20.638.
-- **Pré-processamento:** redimensionamento para 128 × 128 pixels, conversão para três canais de cor e normalização dos pixels para o intervalo de 0 a 1.
-- **Aumento de dados:** inversão horizontal, rotação e zoom aleatórios aplicados durante o treinamento.
-- **Divisão:** treinamento, validação e teste, com estratificação por classe.
+- **Total:** 20.638 imagens.
+- **Pré-processamento:** redimensionamento para 128 × 128 pixels, conversão para RGB e normalização dos pixels para o intervalo de 0 a 1.
+- **Aumento de dados:** inversão horizontal, rotação e zoom aleatórios durante o treinamento.
+- **Divisão:** conjuntos de treinamento, validação e teste, com estratificação por classe.
 
 A distribuição dos dados foi organizada da seguinte forma:
 
@@ -71,9 +86,11 @@ A distribuição dos dados foi organizada da seguinte forma:
 | Teste | 3.096 | 15% |
 | **Total** | **20.638** | **100%** |
 
-**Visualizações do dataset:**
+**Distribuição das classes**
 
 ![Distribuição das classes do PlantVillage](resultados/classificacao_folhas/distribuicao_classes.png)
+
+**Amostras do dataset**
 
 ![Amostras de imagens do PlantVillage](resultados/classificacao_folhas/amostras_plantvillage.png)
 
@@ -81,61 +98,108 @@ A distribuição dos dados foi organizada da seguinte forma:
 
 - **Fonte:** [Apple and Tomato Detection — Roboflow Universe](https://universe.roboflow.com/workshop-qdwaw/apple-and-tomato-detection1/dataset/1)
 - **Utilização:** treinamento e avaliação dos modelos YOLOv8, YOLOv9 e YOLO11.
-- **Classes:** maçã (*Apple*) e tomate (*Tomato*).
-- **Formato:** anotações para detecção de objetos com caixas delimitadoras, compatíveis com YOLO.
-- **Divisão dos dados:** treinamento, validação e teste, conforme a configuração do dataset utilizado.
+- **Classes:** `Apple` e `Tomato`.
+- **Formato:** anotações de detecção de objetos com caixas delimitadoras compatíveis com YOLO.
+- **Divisão:** treinamento, validação e teste, conforme a configuração do dataset utilizado.
 
 Os experimentos de detecção foram realizados com 40 épocas de treinamento e tamanho de imagem de 640 × 640 pixels.
 
-**Reprodutibilidade:** os datasets e os pesos treinados são mantidos localmente e não devem ser incluídos automaticamente no versionamento Git. Para reproduzir os experimentos, será necessário obter a mesma versão dos dados e disponibilizar os respectivos pesos dos modelos.
+**Reprodutibilidade:** para reproduzir os experimentos, é necessário obter as versões dos datasets utilizadas, configurar os caminhos locais e disponibilizar os pesos correspondentes aos modelos.
 
-## 5. Escopo funcional da API
+## 5. Funcionalidades da API
 
-A aplicação será desenvolvida com FastAPI e deverá disponibilizar os seguintes endpoints.
+A API disponibiliza três rotas principais.
 
-### `POST /classificar-folha`
+### 5.1 `GET /`
+
+Verifica se a API está acessível e retorna informações básicas sobre o projeto, seu estado e os endpoints disponíveis.
+
+### 5.2 `POST /classificar-folha`
 
 Recebe uma imagem de folha e realiza a classificação utilizando a CNN treinada.
 
-A resposta deverá apresentar a classe prevista e o nível de confiança associado à predição.
+**Entrada:** arquivo de imagem enviado por upload.
 
-### `POST /detectar-fruto?modelo=v11`
+**Processamento:**
 
-Recebe uma imagem e um parâmetro que permite selecionar a versão do modelo YOLO utilizado na inferência.
+1. Validação e leitura da imagem.
+2. Conversão para RGB.
+3. Redimensionamento para 128 × 128 pixels.
+4. Normalização dos pixels.
+5. Inferência com a CNN.
+6. Identificação da classe com maior pontuação.
 
-Valores previstos para o parâmetro `modelo`:
+**Resposta:** nome do arquivo, classe prevista e confiança.
 
-- `v8` — YOLOv8.
-- `v9` — YOLOv9.
-- `v11` — YOLO11.
+### 5.3 `POST /detectar-fruto`
 
-A resposta deverá conter as detecções identificadas, incluindo classes, confiança e coordenadas das caixas delimitadoras.
+Recebe uma imagem e realiza a detecção de frutos utilizando a versão YOLO selecionada.
 
-Os contratos definitivos das respostas serão documentados após a implementação e validação dos endpoints.
+O parâmetro `modelo` permite escolher entre as versões disponíveis:
+
+| Valor | Modelo |
+|---|---|
+| `v8` | YOLOv8 |
+| `v9` | YOLOv9 |
+| `v11` | YOLO11 |
+
+Se o parâmetro não for informado, a API utiliza `v11` como valor padrão.
+
+**Exemplo de requisição:**
+
+```http
+POST /detectar-fruto?modelo=v11
+```
+
+**Entrada:** arquivo de imagem enviado por upload e parâmetro opcional `modelo`.
+
+Cada detecção pode conter:
+
+- Identificador e nome da classe.
+- Pontuação de confiança.
+- Coordenadas da caixa delimitadora: `x1`, `y1`, `x2` e `y2`.
+
+As coordenadas são expressas em pixels, com origem no canto superior esquerdo da imagem.
+
+### 5.4 Tratamento de imagens
+
+Os endpoints verificam o tipo de arquivo recebido, tratam imagens vazias ou inválidas e convertem as imagens aceitas para RGB antes da inferência.
+
+Os modelos são carregados durante a inicialização da aplicação, evitando o carregamento dos pesos a cada requisição.
 
 ## 6. Estrutura do projeto
 
-A estrutura abaixo representa a organização prevista para o repositório. Os diretórios podem variar conforme a organização efetiva dos arquivos locais.
-
 ```text
 Projeto_de_Classificação_e_Detecção/
-├── app/                              # API e lógica de inferência
-├── datasets/                         # Datasets locais
-├── docs/                             # Documentação do projeto
-├── notebooks/
-│   ├── cnn_classificacao/
-│   │   └── src/                      # Notebook de classificação
-│   └── yolo_deteccao/
-│       └── src/
-│           └── avaliacao_yolo.py     # Avaliação dos modelos YOLO
-├── modelos/
-│   └── classificacao_folhas/
-│       └── cnn_plantvillage_melhor.keras
+├── app/
+│   ├── __init__.py
+│   └── main.py
+├── datasets/
+│   └── plantvillage/
+│       └── PlantVillage/
+├── docs/
 ├── models/
 │   └── yolo/
 │       ├── v8_apple_and_tomato/
+│       │   └── weights/
+│       │       ├── best.pt
+│       │       └── last.pt
 │       ├── v9_apple_and_tomato/
+│       │   └── weights/
+│       │       ├── best.pt
+│       │       └── last.pt
 │       └── v11_apple_and_tomato/
+│           └── weights/
+│               ├── best.pt
+│               └── last.pt
+├── notebooks/
+│   └── cnn_classificacao/
+│       └── src/
+│           ├── CNN_classificação_de_folhas_.ipynb
+│           └── modelos/
+│               └── classificacao_folhas/
+│                   ├── cnn_plantvillage_final.keras
+│                   └── cnn_plantvillage_melhor.keras
 ├── resultados/
 │   ├── classificacao_folhas/
 │   │   ├── distribuicao_classes.png
@@ -148,73 +212,126 @@ Projeto_de_Classificação_e_Detecção/
 │   └── avaliacao_yolo/
 │       └── yolo11/
 │           └── confusion_matrix.png
-├── tests/                            # Testes automatizados
+├── tests/
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-**Observação:** os nomes dos arquivos e diretórios apresentados devem corresponder aos arquivos efetivamente salvos no repositório. Os pesos treinados, datasets e outros arquivos volumosos devem permanecer fora do versionamento Git convencional, salvo quando houver uma estratégia específica de armazenamento.
+**Observações sobre a estrutura:**
 
-Os resultados tabulares, gráficos de avaliação e documentação dos experimentos poderão ser versionados.
+- `app/main.py`: implementação da API FastAPI.
+- `notebooks/`: experimentos de classificação de folhas.
+- `models/yolo/`: pesos dos modelos de detecção.
+- `resultados/`: gráficos, matrizes de confusão e relatórios de avaliação.
+- `datasets/`: dados utilizados nos experimentos, que podem estar excluídos do Git devido ao tamanho.
+- `tests/`: diretório reservado para testes automatizados.
+- `requirements.txt`: arquivo destinado à lista de dependências do projeto.
+
+A CNN utilizada pela API é carregada de `notebooks/cnn_classificacao/src/modelos/classificacao_folhas/cnn_plantvillage_melhor.keras`. Os modelos YOLO são carregados dos respectivos arquivos `best.pt`.
+
+Para executar a aplicação em outro ambiente, todos os arquivos de pesos necessários devem estar disponíveis nos caminhos esperados pelo código.
 
 ## 7. Instalação e execução
 
-Esta seção será completada após a implementação e validação da API.
+### 7.1 Pré-requisitos
 
-### Pré-requisitos
-
-- Python em versão compatível com as bibliotecas selecionadas.
+- Python 3.12.
 - Git.
 - Ambiente virtual Python.
-- Dependências registradas em `requirements.txt`.
+- Pesos dos modelos CNN e YOLO disponíveis nos caminhos esperados.
 
-### Preparação do ambiente
+### 7.2 Clonar o repositório
 
-No diretório raiz do projeto, crie e ative um ambiente virtual:
+```powershell
+git clone https://github.com/laricscs/PROJETO_CNN_YOLO_FUNGOS_E_FRUTOS.git
+cd PROJETO_CNN_YOLO_FUNGOS_E_FRUTOS
+```
+
+### 7.3 Criar e ativar o ambiente virtual
+
+No PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Instale as dependências:
+Se o comando `python` não apontar para uma instalação compatível, utilize o lançador do Python para selecionar a versão instalada.
+
+### 7.4 Instalar as dependências
+
+Instale as principais dependências da API:
 
 ```powershell
-pip install -r requirements.txt
+python -m pip install fastapi "uvicorn[standard]" python-multipart pillow numpy tensorflow ultralytics
 ```
 
-### Treinamento e avaliação da CNN
+O ambiente também pode precisar de bibliotecas utilizadas nos notebooks e scripts de avaliação, como Pandas, Matplotlib e Scikit-learn.
 
-O experimento de classificação foi desenvolvido em notebook Jupyter, utilizando TensorFlow/Keras e Scikit-learn.
+Se o arquivo `requirements.txt` estiver atualizado com todas as dependências necessárias, prefira instalar por meio dele:
 
-Para reproduzir o experimento, será necessário disponibilizar o dataset PlantVillage no ambiente local, ajustar o caminho do dataset no notebook e executar as células na ordem definida.
-
-Os resultados experimentais são salvos no diretório:
-
-```text
-resultados/classificacao_folhas/
+```powershell
+python -m pip install -r requirements.txt
 ```
 
-O modelo salvo em formato `.keras` poderá ser carregado posteriormente para avaliação ou integração à API.
+### 7.5 Inicializar a API
 
-### Treinamento e avaliação dos modelos YOLO
+Na raiz do projeto, execute:
 
-Os experimentos de detecção utilizam a biblioteca Ultralytics. O dataset e os pesos dos modelos devem estar disponíveis no ambiente antes da execução dos scripts correspondentes.
+```powershell
+python -m uvicorn app.main:app --reload
+```
 
-### Inicialização da API
+Após a inicialização, a API estará disponível localmente:
 
-O comando definitivo será documentado após a implementação da aplicação FastAPI. A execução local deverá disponibilizar a documentação interativa em `/docs`, permitindo testar os endpoints pelo Swagger.
+- **API:** http://127.0.0.1:8000
+- **Swagger UI:** http://127.0.0.1:8000/docs
+- **ReDoc:** http://127.0.0.1:8000/redoc
+
+Mantenha o terminal aberto enquanto utilizar a aplicação. Para interromper o servidor, pressione `Ctrl + C`.
+
+### 7.6 Testar a API pelo Swagger
+
+A documentação interativa permite testar os endpoints sem a necessidade de desenvolver um frontend.
+
+**Classificação de folhas**
+
+1. Acesse http://127.0.0.1:8000/docs.
+2. Abra `POST /classificar-folha`.
+3. Clique em **Try it out**.
+4. Selecione uma imagem de folha no campo `arquivo`.
+5. Clique em **Execute**.
+6. Verifique o código HTTP e o JSON retornado.
+
+**Detecção de frutos**
+
+1. Abra `POST /detectar-fruto`.
+2. Clique em **Try it out**.
+3. Selecione `v8`, `v9` ou `v11` no parâmetro `modelo`.
+4. Selecione uma imagem contendo maçãs e/ou tomates.
+5. Clique em **Execute**.
+6. Verifique a quantidade de detecções, as classes, as confianças e as coordenadas.
+
+Os endpoints de classificação e detecção foram testados com sucesso no Swagger durante o desenvolvimento do projeto.
+
+### 7.7 Reproduzir os experimentos
+
+**CNN:** disponibilize o dataset PlantVillage, confira os caminhos locais no notebook Jupyter e execute as células na ordem definida. Os resultados da classificação são organizados em `resultados/classificacao_folhas/`.
+
+**YOLO:** disponibilize o dataset de detecção e as configurações utilizadas nos experimentos. Os scripts de treinamento e avaliação devem apontar para os caminhos correspondentes dos dados e dos pesos.
+
+A reprodução dos experimentos depende da disponibilidade das versões dos datasets, das configurações e das dependências utilizadas originalmente.
 
 ## 8. Avaliação dos modelos
 
 ### 8.1 CNN — classificação de folhas
 
-A CNN foi treinada e avaliada em um conjunto de teste separado dos dados utilizados no treinamento e na validação.
+A CNN foi avaliada em um conjunto de teste separado dos dados utilizados no treinamento e na validação.
 
-A avaliação considera a acurácia geral e as métricas macro de precisão, recall e F1-score. As métricas macro calculam o desempenho por classe e depois realizam a média, dando o mesmo peso a cada categoria.
+A avaliação considera a acurácia geral e as métricas macro de precisão, recall e F1-score. As métricas macro calculam o desempenho por classe e depois realizam a média, atribuindo o mesmo peso a cada categoria.
 
-#### Resultados no conjunto de teste
+**Resultados no conjunto de teste**
 
 | Métrica | Resultado |
 |---|---:|
@@ -225,7 +342,7 @@ A avaliação considera a acurácia geral e as métricas macro de precisão, rec
 
 A acurácia de 93,02% indica que aproximadamente 93 em cada 100 imagens do conjunto de teste foram classificadas corretamente.
 
-O F1-score macro de 90,46% complementa a acurácia ao considerar o desempenho das 15 classes de maneira equilibrada, inclusive as classes com menos imagens.
+O F1-score macro de 90,46% complementa a acurácia ao considerar o desempenho das 15 classes de maneira equilibrada, inclusive as classes com menor quantidade de imagens.
 
 #### Curvas de treinamento
 
@@ -250,105 +367,154 @@ Entre os destaques do relatório por classe estão:
 
 As principais oportunidades de melhoria foram observadas nas seguintes classes:
 
-- **Potato healthy:** recall de 52%, com apenas 23 imagens no conjunto de teste.
+- **Potato healthy:** recall de 52%, com 23 imagens no conjunto de teste.
 - **Tomato Target Spot:** recall de 79%.
 - **Potato Late blight:** recall de 83%.
 
-O resultado de *Potato healthy* merece atenção porque a classe possui poucas imagens, o que pode dificultar o aprendizado de padrões representativos. Esse fator não comprova, isoladamente, a causa dos erros, mas indica a importância de analisar a matriz de confusão e a distribuição das classes.
+A classe `Potato healthy` merece atenção por apresentar recall inferior ao das demais classes destacadas e uma quantidade relativamente pequena de imagens no conjunto de teste. A análise da matriz de confusão pode ajudar a identificar quais categorias foram confundidas com essa classe.
 
-De forma geral, os resultados indicam que a CNN aprendeu padrões relevantes para distinguir as categorias do PlantVillage. Entretanto, o desempenho em imagens de campo pode ser diferente, pois as condições de iluminação, o fundo, o enquadramento e o estágio das doenças podem variar.
+De forma geral, os resultados indicam que a CNN aprendeu padrões relevantes para distinguir as categorias do PlantVillage. Entretanto, o desempenho em imagens de campo pode ser diferente, pois as condições de iluminação, o fundo, o enquadramento e o estágio das doenças variam em situações reais.
 
-**Arquivos de resultados da CNN:**
+**Arquivos de resultados da CNN**
 
-- Métricas gerais: `resultados/classificacao_folhas/metricas_gerais.csv`
-- Relatório por classe: `resultados/classificacao_folhas/relatorio_classificacao.csv`
-- Distribuição das classes: `resultados/classificacao_folhas/distribuicao_classes.csv`
-- Curvas de treinamento: `resultados/classificacao_folhas/curvas_treinamento.png`
-- Matriz de confusão: `resultados/classificacao_folhas/matriz_confusao.png`
+| Arquivo | Conteúdo |
+|---|---|
+| `resultados/classificacao_folhas/metricas_gerais.csv` | Métricas gerais |
+| `resultados/classificacao_folhas/relatorio_classificacao.csv` | Métricas por classe |
+| `resultados/classificacao_folhas/distribuicao_classes.csv` | Distribuição das classes |
+| `resultados/classificacao_folhas/distribuicao_classes.png` | Gráfico de distribuição |
+| `resultados/classificacao_folhas/amostras_plantvillage.png` | Amostras do dataset |
+| `resultados/classificacao_folhas/curvas_treinamento.png` | Curvas de treinamento |
+| `resultados/classificacao_folhas/matriz_confusao.png` | Matriz de confusão |
 
 ### 8.2 YOLO — detecção de frutos
 
-Os modelos YOLOv8, YOLOv9 e YOLO11 foram avaliados no conjunto de teste do dataset Apple and Tomato Detection. Foram utilizadas as métricas de precisão, recall, mAP@50 e mAP@50-95.
+Os modelos YOLOv8, YOLOv9 e YOLO11 foram avaliados no conjunto de teste do dataset Apple and Tomato Detection.
 
 | Modelo | Precisão | Recall | mAP@50 | mAP@50-95 |
 |---|---:|---:|---:|---:|
 | YOLOv8 | 81,90% | 86,67% | 89,85% | 60,75% |
 | YOLOv9 | 82,27% | 79,81% | 87,37% | 59,33% |
-| YOLO11 | **83,67%** | **87,80%** | **93,37%** | **63,16%** |
+| **YOLO11** | **83,67%** | **87,80%** | **93,37%** | **63,16%** |
 
 #### Análise dos resultados
 
-Na avaliação inicial, o YOLO11 apresentou os melhores resultados nas quatro métricas analisadas, alcançando precisão de 83,67%, recall de 87,80%, mAP@50 de 93,37% e mAP@50-95 de 63,16%.
+O YOLO11 apresentou os melhores resultados nas quatro métricas analisadas, alcançando precisão de 83,67%, recall de 87,80%, mAP@50 de 93,37% e mAP@50-95 de 63,16%.
 
 O YOLOv8 apresentou recall de 86,67%, enquanto o YOLOv9 obteve 79,81%. Nesse experimento, o YOLOv8 identificou uma proporção maior dos objetos anotados do que o YOLOv9.
 
-O resultado do YOLO11 o torna o principal candidato para a próxima etapa do projeto. A escolha definitiva também deverá considerar a inspeção visual das detecções, os falsos positivos e falsos negativos, o tempo de inferência e o tamanho dos pesos.
+Considerando os resultados quantitativos, o YOLO11 foi selecionado como principal candidato para utilização na API, mantendo também a possibilidade de comparar as três versões por meio do parâmetro `modelo`.
 
-**Observação:** os valores representam os resultados do experimento realizado e não garantem o mesmo desempenho em imagens agrícolas de outros cenários.
+Os resultados correspondem aos experimentos realizados e não garantem o mesmo desempenho em imagens agrícolas de outros cenários.
 
 ### 8.3 Matriz de confusão do YOLO11
 
-A matriz de confusão permite analisar os acertos e erros do modelo YOLO11 na detecção e classificação das classes `Apple` e `Tomato`.
+A matriz de confusão auxilia na análise dos acertos e erros do modelo YOLO11 na detecção e classificação das classes `Apple` e `Tomato`.
 
 ![Matriz de confusão do YOLO11](resultados/avaliacao_yolo/yolo11/confusion_matrix.png)
 
-A matriz apresenta 59 acertos de `Apple` e 305 acertos de `Tomato`. Foram observados 12 casos de tomates classificados incorretamente como maçãs, além de 4 casos de `Apple` e 88 casos de `Tomato` não detectados. Também foram registradas 5 detecções falsas de `Apple` e 16 de `Tomato`.
+Na matriz analisada, foram registrados:
 
-Os resultados indicam que o modelo apresentou mais dificuldades na detecção de tomates, principalmente pelos casos não detectados. Essa análise complementa as métricas gerais e ajuda a identificar oportunidades de melhoria.
+- 59 acertos de `Apple`.
+- 305 acertos de `Tomato`.
+- 12 casos de tomates classificados incorretamente como maçãs.
+- 4 casos de `Apple` não detectados.
+- 88 casos de `Tomato` não detectados.
+- 5 detecções falsas de `Apple`.
+- 16 detecções falsas de `Tomato`.
+
+Os resultados indicam dificuldades na detecção de parte dos tomates, especialmente pelos casos não detectados. Essa análise complementa as métricas gerais e ajuda a identificar oportunidades de melhoria.
 
 ## 9. Exemplos de respostas da API
 
-Os exemplos reais serão adicionados após a implementação e os testes dos endpoints.
+Os exemplos abaixo ilustram o formato das respostas JSON. Os valores de confiança, as classes e as coordenadas são demonstrativos; as respostas efetivas dependem da imagem enviada e do modelo utilizado.
 
-### Classificação de folhas
+### 9.1 Classificação de folhas
 
-A resposta deverá informar a classe prevista e o nível de confiança associado à predição.
+```json
+{
+  "arquivo": "folha_tomate.jpg",
+  "classe_prevista": "Tomato_healthy",
+  "confianca": 0.9732
+}
+```
 
-### Detecção de frutos
+A resposta contém o nome do arquivo, a classe prevista e a pontuação de confiança associada à previsão.
 
-A resposta deverá informar as classes detectadas, os níveis de confiança e as coordenadas das caixas delimitadoras.
+### 9.2 Detecção de frutos
 
-## 10. Planejamento e acompanhamento
+```json
+{
+  "arquivo": "frutos.jpg",
+  "modelo": "v11",
+  "quantidade_deteccoes": 1,
+  "deteccoes": [
+    {
+      "classe_id": 1,
+      "classe": "Tomato",
+      "confianca": 0.9145,
+      "coordenadas": {
+        "x1": 120.5,
+        "y1": 80.2,
+        "x2": 280.8,
+        "y2": 240.6
+      }
+    }
+  ]
+}
+```
 
-O desenvolvimento é organizado com metodologia Kanban no Trello e controle de versão no GitHub.
+A lista `deteccoes` pode conter zero, uma ou várias detecções, conforme o resultado da inferência.
+
+## 10. Planejamento e controle de versão
+
+O desenvolvimento foi organizado com metodologia Kanban no Trello e controle de versão no GitHub.
 
 - **Trello:** [Quadro do projeto](https://trello.com/invite/b/6ad657f321bb33cef062d616/ATTI70f440e61bfbb9fdcab7dabd009cc3a152684ED7/projeto-avaliativo-modulo-2)
-- **GitHub:** [Repositório do projeto](https://github.com/laricscs/PROJETO_CNN_YOLO_FUNGOS_E_FRUTOS.git)
+- **GitHub:** [Repositório do projeto](https://github.com/laricscs/PROJETO_CNN_YOLO_FUNGOS_E_FRUTOS)
 
-O fluxo de desenvolvimento utiliza a branch `develop` para integração das funcionalidades e branches específicas para cada tarefa. A versão final validada será integrada à branch `main`.
+O fluxo de desenvolvimento utiliza a branch `develop` para integração das funcionalidades e branches específicas para tarefas de desenvolvimento. A branch `main` é destinada à versão consolidada do projeto.
 
-## 11. Status do projeto
+## 11. Status final do projeto
 
-**Fase atual:** treinamento e avaliação experimental dos modelos de visão computacional, com integração à API ainda planejada.
+**Status:** desenvolvimento das funcionalidades principais concluído e API validada manualmente pelo Swagger.
 
-### Concluído
+O projeto contempla a construção, o treinamento e a avaliação dos modelos de classificação e detecção, além da integração das inferências em uma API REST.
 
-- [x] Organização inicial do repositório e do planejamento no Trello.
-- [x] Seleção do dataset público de detecção de maçãs e tomates.
-- [x] Treinamento experimental dos modelos YOLOv8, YOLOv9 e YOLO11.
-- [x] Organização local dos pesos dos modelos YOLO.
-- [x] Implementação do script de avaliação comparativa.
-- [x] Avaliação dos três modelos YOLO no conjunto de teste.
-- [x] Registro das métricas dos modelos YOLO em tabela e arquivos CSV.
-- [x] Análise visual das predições dos modelos YOLO.
-- [x] Investigação de falsos positivos e falsos negativos dos modelos YOLO.
-- [x] Comparação de tempo de inferência e tamanho dos modelos YOLO.
-- [x] Análise exploratória do dataset PlantVillage.
+### Funcionalidades concluídas
+
+- [x] Organização do repositório e do planejamento no Trello.
+- [x] Seleção e preparação dos datasets de classificação e detecção.
+- [x] Análise exploratória do PlantVillage.
 - [x] Divisão estratificada do PlantVillage em treinamento, validação e teste.
-- [x] Pré-processamento das imagens e criação dos datasets com TensorFlow.
-- [x] Construção e treinamento da CNN para classificação de folhas.
+- [x] Pré-processamento e aumento de dados para a CNN.
+- [x] Construção e treinamento da CNN de classificação de folhas.
 - [x] Avaliação da CNN com acurácia, precisão, recall e F1-score.
 - [x] Geração da matriz de confusão da CNN.
-- [x] Salvamento do modelo treinado da CNN.
-- [x] Exportação das métricas gerais e do relatório por classe da CNN.
+- [x] Exportação das métricas gerais e do relatório por classe.
+- [x] Salvamento dos modelos treinados da CNN.
+- [x] Treinamento experimental dos modelos YOLOv8, YOLOv9 e YOLO11.
+- [x] Avaliação comparativa dos três modelos YOLO.
+- [x] Registro e análise das métricas de detecção.
+- [x] Geração da matriz de confusão do YOLO11.
+- [x] Implementação da aplicação FastAPI.
+- [x] Implementação do endpoint `GET /`.
+- [x] Implementação do endpoint `POST /classificar-folha`.
+- [x] Implementação do endpoint `POST /detectar-fruto`.
+- [x] Integração dos modelos CNN e YOLO à API.
+- [x] Carregamento dos modelos na inicialização da aplicação.
+- [x] Inicialização local da API com Uvicorn.
+- [x] Teste do endpoint de classificação pelo Swagger.
+- [x] Teste do endpoint de detecção pelo Swagger.
+- [x] Documentação das funcionalidades, instruções de execução e resultados no README.
 
-### Em andamento ou planejado
 
+## 12. Considerações finais
 
-- [ ] Implementar os endpoints da API com FastAPI.
-- [ ] Integrar os modelos selecionados à API.
-- [ ] Desenvolver testes automatizados e validar a aplicação.
-- [ ] Documentar exemplos reais de requisições e respostas.
-- [ ] Avaliar a possibilidade de execução conteinerizada com Docker.
+O AgroVision IA demonstra a aplicação de técnicas de Deep Learning para dois problemas relacionados à agricultura: a classificação de folhas e a detecção de frutos.
 
-O desenvolvimento é acompanhado por meio do Trello e do GitHub. As métricas e conclusões serão atualizadas conforme novos experimentos forem executados e validados.
+Os resultados experimentais indicam bom desempenho geral da CNN no conjunto de teste do PlantVillage e resultados competitivos dos modelos YOLO, com destaque para o YOLO11 nas métricas avaliadas.
+
+A API permite acessar as funcionalidades dos modelos por meio de requisições HTTP, facilitando sua utilização e integração com outras aplicações.
+
+Conclui-se que o projeto atingiu seu objetivo principal de desenvolver e integrar modelos de visão computacional em uma API para classificação de folhas e detecção de frutos, documentando os procedimentos, os resultados experimentais e as possibilidades de evolução da solução.
